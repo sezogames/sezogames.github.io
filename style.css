@@ -1,17 +1,18 @@
 :root {
-  --ink: #090012;
-  --night: #120523;
-  --panel: #1d0b35;
+  --ink: #070917;
+  --night: #0d1329;
+  --panel: #141c38;
   --panel-2: #071728;
   --gold: #ffd45d;
   --gold-strong: #ffad25;
   --lava: #ff4d18;
   --cyan: #37d7ff;
+  --frost: #9be7ff;
   --mint: #48f0bd;
   --text: #fff8e8;
-  --muted: #d7cbea;
-  --line: rgba(255, 212, 93, 0.22);
-  --shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+  --muted: #d4def2;
+  --line: rgba(155, 231, 255, 0.24);
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.45);
   --font-main: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
 
@@ -168,15 +169,115 @@ a {
 
 .hero {
   position: relative;
-  min-height: 68svh;
+  min-height: 72svh;
   display: grid;
   align-items: center;
-  padding: 112px 20px 72px;
+  padding: 112px 20px 76px;
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(9, 0, 18, 0.94) 0%, rgba(9, 0, 18, 0.72) 38%, rgba(9, 0, 18, 0.08) 72%),
-    linear-gradient(180deg, rgba(9, 0, 18, 0.10), rgba(9, 0, 18, 0.70)),
-    url("assets/hero-tower.webp?v=20261220") 68% 40% / cover no-repeat;
+    linear-gradient(90deg, rgba(7, 9, 23, 0.94) 0%, rgba(7, 13, 32, 0.76) 44%, rgba(7, 13, 32, 0.16) 76%),
+    linear-gradient(180deg, rgba(7, 13, 32, 0.16), rgba(7, 9, 23, 0.74)),
+    url("assets/hero-holiday-2027.webp?v=20261225") 68% 36% / cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -40px 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 12% 18%, rgba(255, 255, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(3px 3px at 28% 64%, rgba(210, 243, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(2px 2px at 44% 32%, rgba(255, 255, 255, 0.68) 50%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 66% 22%, rgba(210, 243, 255, 0.62) 50%, transparent 100%),
+    radial-gradient(2px 2px at 81% 58%, rgba(255, 255, 255, 0.70) 50%, transparent 100%),
+    radial-gradient(3px 3px at 92% 14%, rgba(225, 248, 255, 0.65) 50%, transparent 100%);
+  background-size: 480px 420px;
+  animation: holidaySnowfall 18s linear infinite;
+  opacity: 0.78;
+}
+
+@keyframes holidaySnowfall {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 80px 420px, -60px 420px, 50px 420px, -40px 420px, 70px 420px, -50px 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+}
+
+.holiday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 7px 14px;
+  border: 1px solid rgba(155, 231, 255, 0.48);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(22, 68, 122, 0.78), rgba(145, 32, 46, 0.74));
+  color: #f3fbff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 22px rgba(55, 215, 255, 0.22);
+}
+
+.hero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.hero-brand-row .hero-app-icon {
+  margin-bottom: 0;
+  border-color: rgba(155, 231, 255, 0.72);
+  box-shadow: 0 0 36px rgba(102, 216, 255, 0.42), 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.hero-holiday-logo {
+  height: 92px;
+  width: auto;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+}
+
+.store-button.trailer {
+  border-color: rgba(155, 231, 255, 0.42);
+  background: rgba(20, 48, 86, 0.58);
+}
+
+.store-button.trailer:hover {
+  border-color: rgba(155, 231, 255, 0.85);
+  background: rgba(26, 66, 118, 0.78);
+}
+
+.holiday-spotlight {
+  margin-top: 26px;
+  padding: 20px 22px;
+  border: 1px solid rgba(155, 231, 255, 0.36);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 48, 88, 0.64), rgba(88, 20, 34, 0.46));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.holiday-spotlight strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.holiday-spotlight p {
+  margin: 0;
+  color: #eaf5ff;
+  font-size: 0.95rem;
 }
 
 .hero::after {
@@ -605,8 +706,12 @@ section {
     min-height: 70svh;
     padding-top: 148px;
     background:
-      linear-gradient(180deg, rgba(9, 0, 18, 0.72), rgba(9, 0, 18, 0.86)),
-      url("assets/hero-tower.webp?v=20261220") 68% center / cover no-repeat;
+      linear-gradient(180deg, rgba(7, 11, 28, 0.72), rgba(7, 9, 23, 0.88)),
+      url("assets/hero-holiday-2027.webp?v=20261225") 68% center / cover no-repeat;
+  }
+
+  .hero-holiday-logo {
+    height: 74px;
   }
 
   h1 {
